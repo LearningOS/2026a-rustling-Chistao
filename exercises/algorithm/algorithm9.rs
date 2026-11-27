@@ -39,8 +39,9 @@ where
         self.items.push(value);
         let mut idx = self.count;
         while idx > 1 && (self.comparator)(&self.items[idx], &self.items[self.parent_idx(idx)]) {
-            self.items.swap(idx, self.parent_idx(idx));
-            idx = self.parent_idx(idx);
+            let parent = self.parent_idx(idx);
+            self.items.swap(idx, parent);
+            idx = parent;
         }
     }
 
