@@ -76,9 +76,8 @@ impl<T> myStack<T> {
                 self.q2.enqueue(v);
             }
         }
-        let result = self.q1.dequeue();
         std::mem::swap(&mut self.q1, &mut self.q2);
-        result
+        self.q2.dequeue()
     }
     pub fn is_empty(&self) -> bool {
         self.q1.is_empty()

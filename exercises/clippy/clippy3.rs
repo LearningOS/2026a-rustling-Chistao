@@ -7,8 +7,8 @@
 #[allow(unused_variables, unused_assignments)]
 fn main() {
     let my_option: Option<()> = None;
-    if my_option.is_some() {
-        my_option.unwrap();
+    if let Some(()) = my_option {
+        println!("my_option is Some");
     }
 
     let my_arr = &[
